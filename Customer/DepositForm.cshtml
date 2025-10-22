@@ -1,0 +1,24 @@
+﻿
+@{
+    ViewBag.Title = "DepositForm";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+@model BankModel.Savings_Account
+
+<h2>Deposit to Savings Account</h2>
+
+<form method="post" action="@Url.Action("Deposit", "Customer", new { customerId = Model.C_ID })">
+    <div>
+        <label>Current Balance: @Model.BALANCE</label>
+    </div>
+    <div>
+        <label>Deposit Amount:</label>
+        <input type="number" name="amount" required step="0.01" min="0" />
+    </div>
+    <button type="submit">Deposit</button>
+</form>
+
+@TempData["SuccessMessage"]
+@TempData["ErrorMessage"]
+
+

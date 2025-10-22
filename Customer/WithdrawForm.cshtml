@@ -1,0 +1,24 @@
+﻿
+@{
+    ViewBag.Title = "WithdrawForm";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+@model BankModel.Savings_Account
+
+<h2>Withdraw from Savings Account</h2>
+
+<form method="post" action="@Url.Action("Withdraw", "Customer", new { customerId = Model.C_ID })">
+    <div>
+        <label>Current Balance: @Model.BALANCE</label>
+    </div>
+    <div>
+        <label>Withdraw Amount:</label>
+        <input type="number" name="amount" required step="0.01" min="0" />
+    </div>
+    <button type="submit">Withdraw</button>
+</form>
+
+@TempData["SuccessMessage"]
+@TempData["ErrorMessage"]
+

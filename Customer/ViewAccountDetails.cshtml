@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "ViewAccountDetails";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+@model BankModel.Savings_Account
+
+<h2>Your Account Details</h2>
+<div>
+    <label>Account ID: @Model.SA_ACCOUNT_ID</label>
+</div>
+<div>
+    <label>Balance: @Model.BALANCE</label>
+</div>
+
+<h3>Transaction History</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Transaction ID</th>
+            <th>Date</th>
+            <th>Deposit</th>
+            <th>Withdraw</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var transaction in Model.Savings_Transaction)
+        {
+            <tr>
+                <td>@transaction.ST_TRANSACTION_ID</td>
+                <td>@transaction.ST_TRANSACTION_DATE</td>
+                <td>@transaction.ST_DEPOSIT</td>
+                <td>@transaction.ST_WITHDRAWL</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
